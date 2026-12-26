@@ -1,0 +1,11 @@
+Flask>=3.1
+imageio-ffmpeg
+joblib
+mediapipe
+numpy
+opencv-python
+scikit-learn==1.6.1
+scipy
+timm
+torch
+torchvision

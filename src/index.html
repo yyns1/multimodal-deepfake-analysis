@@ -1,0 +1,81 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>İz • Video inceleme</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1019;color:#eff3fc;font:16px/1.5 "Segoe UI",sans-serif;--mint:#5ce2c2;--sub:#a0afc5;--edge:#293647}
+header,.row,nav,.logo,.actions{display:flex;align-items:center;gap:16px}header,.row{justify-content:space-between}header{height:78px;border-bottom:1px solid var(--edge);background:#0d1521;padding:0 max(5%,(100% - 1140px)/2)}
+.logo{font-weight:700;font-size:21px;gap:10px}.logo svg{width:34px}.logo small{padding-left:12px;border-left:1px solid var(--edge)}
+main{max-width:1140px;width:90%;margin:40px auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;line-height:1.2;margin:8px 0 12px}h2{font-size:21px;letter-spacing:-.5px}p,small,.hint,footer{color:var(--sub)}small,.hint,footer{font-size:14px;font-weight:400}button,.file{border:none;background:none;color:var(--sub);font:600 15px "Segoe UI";cursor:pointer;padding:11px 14px;border-radius:9px}button:hover,.active{background:#1b2a3b;color:white}.primary,.file{background:var(--mint);color:#0b2725;padding:13px 23px}.primary:hover,.file:hover{background:#9bf2dd;color:#112722}button:disabled{opacity:.45;cursor:wait}
+.tag,#status{font:600 12px/1.6 Consolas,monospace;letter-spacing:1px;color:var(--mint)}#status{letter-spacing:0;font-size:14px}
+[hidden]{display:none!important}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;margin:26px 0}.panel{background:#111b29;border:1px solid var(--edge);padding:25px;border-radius:18px;min-width:0}
+#drop{min-height:358px;border:1px dashed #47667a;background:radial-gradient(ellipse at 50% 25%,#153039,#101b29 75%);border-radius:14px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:20px;text-align:center}
+#drop.over{border-color:var(--mint)}#drop svg{width:72px;margin-bottom:6px}
+.item{display:flex;gap:16px;padding:19px 0;border-bottom:1px solid var(--edge)}.item:last-child{border:0;padding-bottom:0}.item span{color:var(--mint);font:16px Consolas;padding-top:4px}.item p{font-size:15px;margin-top:4px}
+video{width:100%;max-height:340px;background:#060b12;border-radius:10px;margin-bottom:14px}#name{overflow-wrap:anywhere}#msg{color:#ffcb82;margin-top:12px}footer{border-top:1px solid var(--edge);padding:17px 0;margin-top:24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.pair img{display:block;width:100%;border-radius:10px;margin-top:7px}.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:17px 0}.strip button{border:2px solid transparent;padding:4px;font-size:13px}.strip img{width:100%;display:block;border-radius:5px;margin-bottom:4px}.strip .pick{border-color:var(--mint);color:white}
+.track{position:relative;background:#28384c;height:7px;border-radius:12px;margin:10px 0 18px}.track div{border-radius:12px;height:100%;background:var(--mint)}.track i{position:absolute;background:white;height:15px;width:2px;top:-4px;left:35%}
+#big{font-size:49px;letter-spacing:-2px;font-weight:650}#verdict{font-size:21px;font-weight:650;margin:0 0 10px}.note{background:#1a283a;border-radius:10px;padding:13px;margin-top:16px;font-size:14px}.legend{background:linear-gradient(90deg,#171726,#7a215f,#dc513a,#fff093);height:8px;border-radius:5px;margin:6px 0}.metric{font-variant-numeric:tabular-nums;font-size:18px}.actions{flex-wrap:wrap;margin-top:14px}.border{border:1px solid #364860;color:#e4eafa}#hash{overflow-wrap:anywhere;font-size:12px}table{border-collapse:collapse;width:100%;margin:14px 0}td,th{text-align:left;padding:12px 5px;border-bottom:1px solid var(--edge)}td:last-child,th:last-child{text-align:right}.num{font-size:38px;color:var(--mint);font-weight:650}summary{cursor:pointer;color:var(--sub)}details{margin-top:17px}progress{width:100%;accent-color:var(--mint)}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.logo small,#status{display:none}header{height:64px}nav{gap:0}.panel{padding:16px}main{margin-top:24px}.strip{gap:2px}.strip button{padding:1px;font-size:11px}table{font-size:13px}}
+@media print{body{background:white;color:black}header,footer,.actions,#setup,.strip,button{display:none}main{width:100%;margin:0}.grid{display:block}.panel{break-inside:avoid;background:white;border:none;padding:8px}.pair{max-width:400px}p,small,.hint,.tag{color:#364354}.note{background:#eee}#big{font-size:26px}}
+</style>
+<header><div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#5ce2c2" stroke-width="2.8" stroke-linecap="round"><path d="M4 14V5h9m14 0h9v9M4 26v9h9m14 0h9v-9M7 20h6l4-9 6 18 4-9h6"/></svg>İz <small>Video inceleme</small></div><nav><button class="active" id="home">Analiz</button><button id="test">Test sonuçları</button></nav><span id="status">Model yükleniyor…</span></header>
+<main><section id="work">
+<div id="setup"><div class="tag">V1 &nbsp; / &nbsp; YEREL ANALİZ</div><h1>Videoyu incele</h1><p>Yüz, ses ve dudak hareketlerini ilk 8 saniyede birlikte değerlendir.</p>
+<div class="grid"><div class="panel">
+<div id="drop"><svg viewBox="0 0 70 70" fill="none" stroke="#5ce2c2" stroke-width="2.2" stroke-linejoin="round"><rect x="7" y="12" width="56" height="45" rx="10"/><path d="M35 46V24m-10 10 10-10 10 10M25 63h20"/></svg><h2>Videoyu buraya sürükle</h2><p>MP4, MOV veya M4V · En fazla 150 MB</p><button class="primary" id="browse">Bilgisayardan seç</button></div>
+<input type=file id="clip" accept=".mp4,.mov,.m4v" hidden>
+<div hidden id="preview"><video id="player" controls playsinline></video><h2 id="name"></h2><div class="actions"><button class="primary" id="run" disabled>Analizi başlat</button><button id="change">Dosyayı değiştir</button></div><progress hidden id="progress"></progress></div><p id="msg" role="status"></p></div>
+<div class="panel"><h2>Neler inceleniyor?</h2>
+<div class="item"><span>01</span><div><b>Yüz görüntüsü</b><p>Vision Transformer, altı yüz karesindeki görsel izleri değerlendirir.</p></div></div>
+<div class="item"><span>02</span><div><b>Ses kaydı</b><p>Sesin frekans dağılımı ve zaman içindeki değişimi ölçülür.</p></div></div>
+<div class="item"><span>03</span><div><b>Dudak ve ses uyumu</b><p>Özgün ses, 400 ms ileri ve geri kaydırılmış sürümlerle karşılaştırılır.</p></div></div></div></div>
+<p class="hint">En az 3 saniye süren, tek konuşmacının yüzünün net göründüğü sesli bir video seçin. Eksik ölçümlerde birleşik karar verilmez.</p></div>
+<section id="result" hidden><div class="row"><div class="tag">V1 &nbsp; / &nbsp; İNCELEME SONUCU</div><button id="again" class="border">＋ Yeni video</button></div><h1 id="title"></h1><p id="sub"></p>
+<div class="grid"><div class="panel"><div class="row"><h2>Görüntü ısı haritası</h2><span class="tag" id="stamp"></span></div>
+<div class="pair"><div><small>Yüz karesi</small><img id="raw" alt="Yüz karesi"></div><div><small>Modele etkisi</small><img id="heat" alt="Bulanıklaştırmaya duyarlılık"></div></div>
+<div class="legend"></div><div class="row hint"><span>Az etki</span><span>Yüksek etki</span></div>
+<div class="strip" id="strip"></div><p class="hint">Parlak bölgeler bulanıklaştırıldığında görsel şüphe skoru düşer. Renkler bu videodaki altı kareye göre ölçeklenir. Harita, değiştirilen pikselleri kesin olarak göstermez.</p></div>
+<div class="panel"><div class="tag">BİRLEŞİK SAHTELİK SKORU</div><div id="big"></div><div id="gauge" class="track"><div id="bar"></div><i></i></div><div id="verdict"></div><p class="hint" id="explain"></p><div id="signals"></div><p class="note">Skorlar olasılık değildir. Özellikle tek başına görüntü değişiklikleri gözden kaçabilir. Kaynağı ve bağlamı ayrıca doğrulayın.</p><div class="actions"><button class="border" id="print">Yazdır / PDF</button><button class="border" id="save">JSON indir</button></div><details><summary>Dosya özeti · SHA-256</summary><p id="hash"></p></details></div></div></section></section>
+<section id="tests" hidden><div class="tag">08E &nbsp; / &nbsp; FAKEAVCELEB</div><h1>Ayrılmış test sonuçları</h1><p>49 kimlikten seçilen 170 videonun 164’ü incelendi. Dört kısa kayıtta ve yüzü izlenemeyen iki videoda karar verilmedi.</p>
+<div class="grid"><div class="panel"><h2>08D hangi videoları ayırt etti?</h2><table><tr><th>Görüntü / ses</th><th>Doğru karar</th><th>Oran</th></tr><tr><td>Gerçek / gerçek</td><td>36 / 48</td><td>%75</td></tr><tr><td>Gerçek / sahte</td><td>44 / 48</td><td>%91,7</td></tr><tr><td>Sahte / gerçek</td><td>24 / 40</td><td>%60</td></tr><tr><td>Sahte / sahte</td><td>28 / 28</td><td>%100</td></tr></table><p>Yalnızca görüntüsü değiştirilen 40 videonun 16’sı kaçtı. Bu, kaçan 20 sahte videonun %80’i.</p></div><div class="panel"><h2>08D · Birleşik model</h2><div class="num">0,9165</div><p>ROC-AUC · Sıralama performansı</p><table><tr><td>Karar eşiği</td><td>0,35</td></tr><tr><td>Dengeli doğruluk</td><td>%78,88</td></tr><tr><td>Genel doğruluk</td><td>%80,49</td></tr><tr><td>Yanlış alarm</td><td>12 / 48</td></tr></table></div></div><p>08C referans modeli 0,65 eşikte 10 yanlış alarm ve 20 kaçan sahte ile %80,96 dengeli doğruluk elde etti. 08D daha yüksek ROC-AUC’ye rağmen sabit eşikte iki ek yanlış alarm verdi.</p></section>
+<footer>Yerel çalışma • Video bu bilgisayarda işlenir. Geçici dosya analiz sonunda silinir.</footer></main>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>n==null?'—':n.toFixed(3).replace('.',','), txt=(id,v)=>$(id).textContent=v
+let file,url,data,ready=false,busy=false
+function nav(t){$('tests').hidden=!t;$('work').hidden=t;$('test').classList.toggle('active',t);$('home').classList.toggle('active',!t)}
+$('home').onclick=()=>nav(false);$('test').onclick=()=>nav(true)
+async function poll(){try{const s=await(await fetch('/status')).json();ready=s.ready;txt('status',s.error?'Model yüklenemedi':ready?'●  '+s.device.toUpperCase()+'  /  Hazır':'Model yükleniyor…');$('run').disabled=!ready||busy;if(s.error)return}catch{} if(!ready)setTimeout(poll,1200)}poll()
+function choose(f){if(!f||busy)return;if(!/\.(mp4|mov|m4v)$/i.test(f.name)||f.size>150*1024*1024){txt('msg','150 MB altında bir MP4, MOV veya M4V seçin.');return}file=f;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$('player').src=url;txt('name',f.name);txt('msg','');$('drop').hidden=true;$('preview').hidden=false}
+for(const k of ['browse','change'])$(k).onclick=()=>$('clip').click()
+$('clip').onchange=e=>choose(e.target.files[0])
+for(let k of ['dragover','dragleave','drop'])$('drop').addEventListener(k,e=>{e.preventDefault();$('drop').classList.toggle('over',k==='dragover');if(k==='drop')choose(e.dataTransfer.files[0])})
+$('run').onclick=async()=>{if(!file||busy)return;busy=true;$('player').pause();$('run').disabled=$('change').disabled=true;$('progress').hidden=false;txt('msg','Yüz, ses ve bölgesel etkiler ölçülüyor…')
+try{let form=new FormData();form.append('clip',file);let res=await fetch('/analyze',{method:'POST',headers:{'X-Local':'1'},body:form});let d=await res.json();if(!res.ok)throw Error(d.error);data=d;show(d)}catch(e){txt('msg',e.message)}finally{busy=false;$('progress').hidden=true;$('run').disabled=$('change').disabled=false}}
+function frame(i){let f=data.frames[i];$('raw').src=f.raw;$('heat').src=f.heat;txt('stamp',(i+1)+'/6 · ≈ '+f.time.toFixed(2)+' sn');[...$('strip').children].forEach((b,j)=>b.classList.toggle('pick',j===i))}
+function show(d){$('result').hidden=false;$('setup').hidden=true;txt('title',file.name);txt('sub','İlk 8 saniyeye kadar · 6 yüz örneği · '+d.elapsed+' sn işlem süresi');txt('hash',d.sha)
+let valid=d.score!=null, flag=valid&&d.score>=d.threshold;txt('big',fmt(d.score));$('gauge').hidden=!valid;$('bar').style.width=(d.score*100)+'%';$('bar').style.background=$('verdict').style.color=flag?'#ffb176':'#5ce2c2';txt('verdict',valid?(flag?'İnceleme önerilir':'Eşik altında'):'Birleşik karar yok');txt('explain',valid?'Karar eşiği 0,35. Sonuç tek başına özgünlük kanıtı sağlamaz.':d.reason)
+$('signals').replaceChildren();for(let [label,value] of [['Görüntü skoru',d.video],['Ses skoru',d.audio],['Senkron farkı',d.margin]]){let el=document.createElement('div');el.className='item row';el.innerHTML='<div>'+label+'</div><b class="metric">'+fmt(value)+'</b>';$('signals').append(el)}
+if(d.margin!=null){let p=document.createElement('small');p.textContent=d.margin>0?'Özgün zamanlama daha uyumlu.':'Kaydırılmış ses en az özgün ses kadar uyumlu.';$('signals').append(p)}
+if(valid)audioCheck(d)
+$('strip').replaceChildren();d.frames.forEach((f,i)=>{let b=document.createElement('button');b.innerHTML='<img alt="" src="'+f.raw+'">'+(i+1)+'. kare';b.onclick=()=>frame(i);$('strip').append(b)});frame(0);window.scrollTo(0,0)}
+$('again').onclick=()=>location.reload();$('print').onclick=()=>window.print();$('save').onclick=()=>{let a=document.createElement('a');a.download='iz-analiz.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({...data,filename:file.name,model:'08D',frames:data.frames.map(({time,p,delta})=>({time,p,delta}))},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+// 08D standardizasyonu. Katkı, olasılık yerine logit üzerinde azaltılır.
+function audioCheck(d){
+ const x=[d.video,d.audio,d.margin],mu=[0.5509000369520197,0.5024231927624085,1.9638872735759116],
+ scale=[0.42165967825965506,0.3083830418295383,2.4308016079633488],beta=[1.4199616465886182,2.016044080824147,-0.4017637527852664]
+ const c=x.map((v,i)=>(v-mu[i])/scale[i]*beta[i])
+ const calc=w=>1/(1+Math.exp(-(1.0266239830102633+c[0]+w*c[1]+c[2])))
+ if(!Number.isFinite(calc(1))||Math.abs(calc(1)-d.score)>1e-6)return
+ const neutral=calc(0),half=calc(.5),flip=(neutral>=d.threshold)!==(d.score>=d.threshold)
+ d.audio_sensitivity={half,neutral,decision_changes:flip}
+ const box=document.createElement('details'),label=document.createElement('summary')
+ label.textContent=flip?'Ses katkısı kararı değiştiriyor':'Sesin karara etkisini gör'
+ box.append(label);box.open=flip
+ if(flip)label.style.color='#ffcb82'
+ for(const [name,v] of [['V1 · mevcut',d.score],['Yarı ağırlık',half],['Nötr ses katkısı',neutral]]){
+   const row=document.createElement('div');row.className='row'
+   row.style.margin='7px 0';row.innerHTML='<span>'+name+'</span><b>'+fmt(v)+'</b>';box.append(row)
+ }
+ const info=document.createElement('small')
+ info.textContent='Yalnızca ses sınıflandırıcısının katkısı değiştirildiğinde elde edilecek skorlar. Görüntü ve dudak senkronu sabit. Bu karşılaştırma V1 kararını değiştirmez.'
+ box.append(info);$('signals').append(box)
+}
+</script></html>
